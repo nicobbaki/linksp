@@ -1,0 +1,23 @@
+name: Submit website
+description: Submit a link to a website with your desired media.
+title: "[MEDIA REQUEST]"
+labels: []
+
+body:
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: Please inform the source of this.
+      placeholder: "Ex.: @OGabrielCoimbra on X"
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Post/media Link
+      description: Please inform the link to the post or direct media download url.
+      placeholder: "https://pt.thisvid.com/videos/self-suck/"
+    validations:
+      required: true
