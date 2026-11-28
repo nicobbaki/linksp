@@ -1,4 +1,4 @@
-name: Submit website
+name: Submit Content
 description: Submit a link to a website with your desired media.
 title: "[MEDIA REQUEST]"
 labels: []
@@ -19,5 +19,26 @@ body:
       label: Post/media Link
       description: Please inform the link to the post or direct media download url.
       placeholder: "https://pt.thisvid.com/videos/self-suck/"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Media categories
+      description: Select the applicable category for this media.
+      multiple: false
+      options:
+        - Generic
+        - Brazilian / Latino
+        - Black
+        - White
+        - Interracial
+        - Exhibitionism
+        - Self suck
+        - Furry
+        - YAOI / Gay Hentai
+        - Asian
+        - Femboy
     validations:
       required: true
