@@ -91,3 +91,4 @@
 [white] | https://x.com/MaxFluffys/status/2129650590158299552?a=6_JodZsSajY1-SkO58A&s=20 | @MaxFluffys
 [yaoi] | https://x.com/supernova_45/status/2128995265193316431?a=49UyfHKWevwqa6ihAM0&s=20 | Mango Pablo
 [brlat] | https://x.com/MykeGon/status/2126771356738130281?a=bkBtBAqQMd9ZtFHleno&s=20 | Pato.gon (@MykeGon)
+[brlat] | https://x.com/MykeGon/status/2128500536479490481?a=gRx8uUFlzAcqj1K53iQ&s=20 | Pato.gon (@MykeGon)
