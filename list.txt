@@ -134,3 +134,4 @@
 [white] | https://x.com/boymarcopolo/status/2129610108657148165?a=dtqShOhIAC06h5v7pxA&s=20 | @boymarcopolo
 [generic] | https://x.com/uiufdp2/status/1881150192516567215?a=wVuNRRkulnmlKwtn9NU&s=20 | uiufdp2
 [white] | https://x.com/kinguys/status/937303121138798593?a=3mfvvmt0gBX2V1U1o2o&s=20 | _No response_
+[generic] | https://x.com/Chrisnovinsofc/status/2123502838470889851?a=_mHOJGFUHHAL52rJ26I&s=20 | Gui Vieira & Ryan Silveira
