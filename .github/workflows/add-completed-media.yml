@@ -1,0 +1,54 @@
+name: Add completed media submission
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  add-entry:
+    if: >-
+      github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Add submission and push safely
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Re-read main and rebuild the list on every attempt. This avoids
+          # append/append merge conflicts and preserves concurrent submissions.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+
+            python3 scripts/add_media_entry.py
+            if git diff --quiet -- list.txt; then
+              echo "No list changes to commit."
+              exit 0
+            fi
+
+            git add list.txt
+            git commit -m "Add media submission from issue #${{ github.event.issue.number }}"
+
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+
+          echo "Could not push list update after 5 attempts." >&2
+          exit 1
