@@ -1,0 +1,46 @@
+name: Add completed media submission
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: media-list-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  add-entry:
+    if: >-
+      github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Add issue submission to list
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: python3 scripts/add_media_entry.py
+
+      - name: Commit and push list update
+        run: |
+          if git diff --quiet -- list.txt; then
+            echo "No list changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add list.txt
+          git commit -m "Add media submission from issue #${{ github.event.issue.number }}"
+          git push origin HEAD:main
