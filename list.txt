@@ -29,3 +29,4 @@
 [white] | https://x.com/Appalachianbros/status/2126545030823174211 | Appalachianbros
 [generic] | https://x.com/uiufdp2/status/2130145657252131082?s=20 | uiufdp2
 [brlat] | https://x.com/novinhosbaith/status/2020802349229338997?a=qKLQFedvvZ31DtNcsY4&s=20 | _No response_
+[generic] | https://x.com/uiufdp2/status/2130136802183037425?a=iHr2SlyaIQ__eF3wl3g&s=20 | uiufdp2
