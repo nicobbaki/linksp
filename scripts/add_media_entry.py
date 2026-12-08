@@ -31,7 +31,7 @@ FIELD_HEADINGS = {
     "Post/media Link": "url",
     "Media categories": "category",
 }
-ENTRY_RE = re.compile(r"^\\[([^\\]]+)\\]\\s*\\|\\s*(https?://\\S+)\\s*\\|\\s*(.*)$")
+ENTRY_RE = re.compile(r"^\[([^\]]+)\]\s*\|\s*(https?://\S+)\s*\|\s*(.*)$")
 
 
 def parse_issue_body(body: str) -> dict[str, str]:
@@ -39,8 +39,8 @@ def parse_issue_body(body: str) -> dict[str, str]:
     values: dict[str, list[str]] = {}
     current_field: str | None = None
 
-    for line in body.replace("\\r\\n", "\\n").replace("\\r", "\\n").split("\\n"):
-        heading = re.fullmatch(r"###\\s+(.+?)\\s*", line)
+    for line in body.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        heading = re.fullmatch(r"###\s+(.+?)\s*", line)
         if heading:
             label = heading.group(1)
             current_field = FIELD_HEADINGS.get(label)
@@ -54,7 +54,7 @@ def parse_issue_body(body: str) -> dict[str, str]:
             values[current_field].append(line)
 
     parsed = {
-        key: "\\n".join(lines).strip()
+        key: "\n".join(lines).strip()
         for key, lines in values.items()
     }
     for required in ("url", "category"):
@@ -64,7 +64,7 @@ def parse_issue_body(body: str) -> dict[str, str]:
     # These inputs are intentionally single-line. This keeps the list format
     # unambiguous and prevents multiline values from changing its structure.
     for key, value in parsed.items():
-        if "\\n" in value:
+        if "\n" in value:
             raise ValueError(f"O campo {key} deve conter apenas uma linha.")
         if "|" in value:
             raise ValueError(f"O caractere '|' não é permitido no campo {key}.")
@@ -141,12 +141,12 @@ def append_entry(path: str, entry: dict[str, str]) -> bool:
 
     # Append after the entire existing file, preserving all comments and
     # comment blocks byte-for-byte except for a missing final newline.
-    if original and not original.endswith("\\n"):
-        original += "\\n"
+    if original and not original.endswith("\n"):
+        original += "\n"
 
     line = f'[{entry["category"]}] | {entry["url"]} | {entry["credit"]}'
-    with open(path, "w", encoding="utf-8", newline="\\n") as file:
-        file.write(original + line + "\\n")
+    with open(path, "w", encoding="utf-8", newline="\n") as file:
+        file.write(original + line + "\n")
 
     print(f"Entrada adicionada para a issue #{os.getenv('ISSUE_NUMBER', '?')}.")
     return True
