@@ -11,7 +11,7 @@ body:
       description: Please inform the source of this.
       placeholder: "Ex.: @OGabrielCoimbra on X"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: link
