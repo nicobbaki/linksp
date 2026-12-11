@@ -79,10 +79,16 @@ def parse_issue_body(body: str) -> dict[str, str]:
     if any(ch.isspace() for ch in url):
         raise ValueError("A URL não pode conter espaços.")
 
+    credit = parsed.get("credit", "").strip()
+    # GitHub Issue Forms render an unanswered optional field as "*No response*".
+    # Store a stable, meaningful fallback instead of copying that UI placeholder.
+    if not credit or credit.strip("*_ ").casefold() == "no response":
+        credit = "Unknown"
+
     return {
         "category": CATEGORY_MAP[parsed["category"]],
         "url": url,
-        "credit": parsed.get("credit", ""),
+        "credit": credit,
     }
 
 
