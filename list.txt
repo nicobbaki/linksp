@@ -136,3 +136,4 @@
 [white] | https://x.com/kinguys/status/937303121138798593?a=3mfvvmt0gBX2V1U1o2o&s=20 | _No response_
 [generic] | https://x.com/Chrisnovinsofc/status/2123502838470889851?a=_mHOJGFUHHAL52rJ26I&s=20 | Gui Vieira & Ryan Silveira
 [brlat] | https://x.com/yagamasta/status/2129961677416194553?a=V6kMb9qEIQbJLkyaYd4&s=20 | @theykaus
+[white] | https://bsky.app/profile/alexthehunntx.bsky.social/post/3n46on7jn2225 | _No response_
