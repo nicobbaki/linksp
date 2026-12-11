@@ -144,3 +144,4 @@
 [white] | https://bsky.app/profile/scotstradie.bsky.social/post/3n4b645fvic23 | _No response_
 [exhib] | https://bsky.app/profile/diegom824.bsky.social/post/3n475xpxv7226 | _No response_
 [white] | https://bsky.app/profile/batemooruniversity.com/post/3n4earef57k2q | _No response_
+[exhib] | https://bsky.app/profile/arnieval.bsky.social/post/3n4775pewds23 | _No response_
